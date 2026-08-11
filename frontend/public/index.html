@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DocuMind AI — Document Q&A Assistant</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <h1>DocuMind AI</h1>
+      </div>
+      <p class="tagline">RAG-powered document Q&amp;A</p>
+
+      <div class="upload-box" id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf,.txt" hidden />
+        <p><strong>Drop a PDF/TXT</strong> or click to upload</p>
+        <button id="browseBtn">Choose File</button>
+      </div>
+
+      <div class="divider">or paste text</div>
+      <textarea id="pasteText" placeholder="Paste document text here..."></textarea>
+      <button id="pasteUploadBtn" class="secondary-btn">Add as Document</button>
+
+      <div class="doc-list">
+        <h3>Documents</h3>
+        <ul id="docList"></ul>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <div class="chat-header">
+        <span id="activeDocName">No document selected</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty-state">
+          Upload a document on the left, then ask a question about it.
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <input type="text" id="questionInput" placeholder="Ask something about the document..." autocomplete="off" />
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
